@@ -31,7 +31,8 @@ internal fun rowsHeight(rows: List<RowExtent>, rowCount: Int, viewportEnd: Int):
 
 /**
  * The height for a paged list on [state]: its rows' when they fit, else [room]. [tail] is true for
- * a list without the cut row, whose last item is its own blank tail and not a row.
+ * a PagedColumn, which ends every list in its own blank tail, the cut row shown or not (since
+ * 1 Dec 2026), and that tail is not a row.
  */
 @Composable
 fun rememberFittedHeight(state: LazyListState, room: Dp, tail: Boolean): Dp {

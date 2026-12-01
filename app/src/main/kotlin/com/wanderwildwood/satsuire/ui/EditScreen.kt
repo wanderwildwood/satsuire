@@ -288,7 +288,7 @@ private fun GroupsChoice(
             // rows at a time, so the field and Done stay in sight instead of the dialog running
             // up under the status bar.
             val listState = rememberLazyListState()
-            val height = rememberFittedHeight(listState, room = if (typing) 110.dp else 300.dp, tail = false)
+            val height = rememberFittedHeight(listState, room = if (typing) 110.dp else 300.dp, tail = true)
             PagedColumn(
                 Modifier.fillMaxWidth().heightIn(max = height),
                 state = listState,
