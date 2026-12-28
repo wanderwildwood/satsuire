@@ -49,7 +49,7 @@ fun SettingsScreen(
                     onGroups,
                 )
             }
-            item(key = "dark") {
+            if (DarkMode.ownSwitch(context)) item(key = "dark") {
                 SwitchRow(
                     title = stringResource(R.string.settings_dark),
                     checked = DarkMode.on,
