@@ -2,27 +2,28 @@ package com.wanderwildwood.satsuire.ui
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Rect
 import android.net.Uri
 import android.provider.CalendarContract
 import android.util.Log
-import androidx.activity.compose.BackHandler
-import android.graphics.Rect
 import android.view.ViewTreeObserver
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.unit.Dp
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -35,19 +36,30 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Alignment
-import com.mudita.mmd.components.checkbox.CheckboxMMD
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.mudita.mmd.components.checkbox.CheckboxMMD
 import com.mudita.mmd.components.text.TextMMD
 import com.mudita.mmd.components.text_field.TextFieldMMD
 import com.wanderwildwood.satsuire.R
@@ -62,19 +74,13 @@ import com.wanderwildwood.satsuire.data.Transfer
 import com.wanderwildwood.satsuire.data.Validity
 import com.wanderwildwood.satsuire.data.Wallet
 import com.wanderwildwood.satsuire.glance.GlanceProvider
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import protect.card_locker.LoyaltyCard
 import protect.card_locker.ParseResult
 import protect.card_locker.ParseResultType
-import java.time.LocalDate
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.text.input.ImeAction
 
 /**
  * The whole app: a stack of screens over the list of cards, and whatever another app handed
@@ -603,9 +609,9 @@ fun WalletApp(handed: Intent?, onHandled: () -> Unit, asked: Int? = null, onAske
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clickable { shown = !shown; differ = false },
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).semantics { role = Role.Checkbox; toggleableState = ToggleableState(shown) }.clickable { shown = !shown; differ = false },
             ) {
-                CheckboxMMD(checked = shown, onCheckedChange = { shown = it; differ = false })
+                CheckboxMMD(checked = shown, onCheckedChange = { shown = it; differ = false }, modifier = Modifier.clearAndSetSemantics {})
                 TextMMD(text = stringResource(R.string.export_password_show), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 8.dp))
             }
             Spacer(Modifier.height(6.dp))

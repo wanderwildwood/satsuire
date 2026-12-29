@@ -2,37 +2,44 @@ package com.wanderwildwood.satsuire.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.Alignment
-import com.mudita.mmd.components.buttons.OutlinedButtonMMD
-import com.mudita.mmd.components.checkbox.CheckboxMMD
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.google.zxing.BarcodeFormat
+import com.mudita.mmd.components.buttons.OutlinedButtonMMD
+import com.mudita.mmd.components.checkbox.CheckboxMMD
 import com.mudita.mmd.components.text.TextMMD
 import com.mudita.mmd.components.text_field.TextFieldMMD
 import com.wanderwildwood.satsuire.R
@@ -40,9 +47,8 @@ import com.wanderwildwood.satsuire.barcode.Modules
 import com.wanderwildwood.satsuire.barcode.Suggest
 import com.wanderwildwood.satsuire.data.Draft
 import com.wanderwildwood.satsuire.data.Validity
-import com.google.zxing.BarcodeFormat
-import protect.card_locker.CatimaBarcode
 import java.time.LocalDate
+import protect.card_locker.CatimaBarcode
 
 private enum class Picking { FORMAT, FROM, UNTIL, GROUPS }
 
@@ -298,9 +304,9 @@ private fun GroupsChoice(
                     item(key = "g:$g") {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth().clickable { onToggle(g) }.padding(vertical = 4.dp),
+                            modifier = Modifier.fillMaxWidth().semantics { role = Role.Checkbox; toggleableState = ToggleableState(g in chosen) }.clickable { onToggle(g) }.padding(vertical = 4.dp),
                         ) {
-                            CheckboxMMD(checked = g in chosen, onCheckedChange = { onToggle(g) })
+                            CheckboxMMD(checked = g in chosen, onCheckedChange = { onToggle(g) }, modifier = Modifier.clearAndSetSemantics {})
                             TextMMD(text = g, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 8.dp))
                         }
                     }
