@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Wallet</string>
+    <!-- In other apps' share lists and "open with" lists -->
+    <string name="share_label">Zu Wallet hinzufügen</string>
+
+    <!-- Read aloud by a screen reader -->
+    <string name="cd_back">Zurück</string>
+    <string name="cd_close">Schließen</string>
+    <string name="cd_about">Über</string>
+    <string name="cd_add">Karte hinzufügen</string>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_edit">Diese Karte ändern</string>
+    <string name="cd_more">Mehr</string>
+    <string name="cd_favourite">Favorit</string>
+    <string name="cd_add_group">Gruppe hinzufügen</string>
+    <string name="done">Fertig</string>
+    <!-- %1$s is a kind of barcode, such as "QR Code" -->
+    <string name="cd_barcode">Barcode, %1$s</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="close">Schließen</string>
+    <string name="save">Speichern</string>
+
+    <!-- ============================================================ -->
+    <!-- The list -->
+
+    <string name="list_empty">Noch keine Karten. Drücke +, um eine zu scannen, ihre Nummer einzugeben oder sie aus einem Bild zu lesen. Ein Bild, eine PDF oder eine von einer anderen App geteilte Passdatei landet ebenfalls hier.</string>
+    <!-- The last row of the list, opening the cards put away -->
+    <plurals name="put_away_row">
+        <item quantity="one">Weggelegt: %1$d Karte</item>
+        <item quantity="other">Weggelegt: %1$d Karten</item>
+    </plurals>
+    <string name="put_away_title">Weggelegt</string>
+    <!-- Above the list. %1$s is a group's name, or "All cards" -->
+    <string name="list_showing">Angezeigt: %1$s</string>
+    <string name="group_all">Alle Karten</string>
+    <plurals name="group_count">
+        <item quantity="one">%1$d Karte</item>
+        <item quantity="other">%1$d Karten</item>
+    </plurals>
+    <string name="put_away_none">Nichts ist weggelegt.</string>
+
+    <!-- What a card's dates mean today. %1$s and %2$s are days, written out -->
+    <string name="validity_expired">Abgelaufen am %1$s</string>
+    <string name="validity_not_yet">Gültig erst ab %1$s</string>
+    <string name="validity_until">Gültig bis %1$s</string>
+    <string name="validity_on">Gültig am %1$s</string>
+    <string name="validity_from">Gültig ab %1$s</string>
+    <string name="validity_from_until">Gültig %1$s bis %2$s</string>
+
+    <!-- ============================================================ -->
+    <!-- Adding a card -->
+
+    <string name="add_title">Karte hinzufügen</string>
+    <string name="add_scan">Mit der Kamera scannen</string>
+    <string name="add_type">Nummer eingeben</string>
+    <string name="add_file">Aus einem Bild oder einer Datei lesen</string>
+    <string name="add_file_note">Ein Foto oder Screenshot, ein PDF-Ticket oder eine Passdatei</string>
+    <string name="no_file_picker">Auf diesem Telefon gibt es nichts, womit du eine Datei auswählen kannst.</string>
+
+    <string name="scan_title">Scannen</string>
+    <string name="scan_hint">Halte den Barcode flach und ruhig vor die Kamera. Das Bild dient nur zum Zielen; es muss hier nicht scharf aussehen.</string>
+    <string name="scan_no_camera">Ohne Kamera kann Wallet nicht scannen. Die Nummer kann stattdessen eingegeben oder aus einem Bild gelesen werden, oder die Kamera kann in den App-Einstellungen erlaubt werden.</string>
+
+    <string name="incoming_reading">Suche nach einem Barcode…</string>
+    <string name="incoming_no_barcode">Darin konnte kein Barcode gefunden werden. Ein Foto gelingt am besten frontal und mit dem ganzen Barcode darauf.</string>
+    <string name="incoming_unreadable">Das konnte nicht gelesen werden. Wallet liest Bilder, PDFs, Passdateien und Text.</string>
+    <string name="incoming_several">Es gibt mehr als einen. Welchen?</string>
+
+    <!-- ============================================================ -->
+    <!-- A card -->
+
+    <string name="card_too_long">Dieser Barcode enthält zu viel, um ihn auf diesem Bildschirm darzustellen. Die Nummer unten kann stattdessen vorgelesen oder eingegeben werden.</string>
+    <!-- %1$s is a kind of barcode -->
+    <string name="card_cannot_draw">Diese Nummer kann nicht als %1$s dargestellt werden. Ändere die Karte, um eine andere Art zu wählen.</string>
+
+    <string name="action_favourite">Zu Favoriten hinzufügen</string>
+    <string name="action_unfavourite">Aus Favoriten entfernen</string>
+    <string name="action_calendar">Zum Kalender hinzufügen</string>
+    <string name="calendar_note_wallet">In Wallet: %1$s</string>
+    <!-- The event's title when the card has no name -->
+    <string name="calendar_title_card">Karte</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_archive">Weglegen</string>
+    <string name="action_unarchive">Zurückholen</string>
+    <string name="datebook_failed">Datebook konnte nicht geöffnet werden.</string>
+    <string name="card_gone">Diese Karte ist nicht mehr in Wallet.</string>
+    <string name="share_failed">Auf diesem Telefon gibt es keine App, mit der du sie teilen kannst.</string>
+
+    <!-- ============================================================ -->
+    <!-- Changing a card -->
+
+    <string name="edit_new">Neue Karte</string>
+    <string name="edit_title">Karte ändern</string>
+    <string name="edit_name">Name</string>
+    <string name="edit_number">Nummer</string>
+    <!-- Catima's separate value for the barcode, shown only when a card has one -->
+    <string name="edit_barcode_value">Was der Barcode enthält, falls nicht die Nummer</string>
+    <string name="edit_format">Art des Barcodes</string>
+    <!-- %1$s is a barcode kind, such as EAN 13 -->
+    <string name="edit_use_format">%1$s verwenden</string>
+    <string name="edit_use_format_note">Die Nummer hat die Länge und Prüfziffer einer solchen</string>
+    <string name="edit_not_saved_back_again">Deine Änderungen sind nicht gespeichert. „Zurück“ verlässt die Karte ohne sie; „Speichern“ behält sie.</string>
+    <string name="edit_valid_from">Gültig ab</string>
+    <string name="edit_valid_until">Gültig bis</string>
+    <string name="edit_no_date">Kein Datum</string>
+    <string name="edit_change_date">Tag wählen</string>
+    <string name="edit_clear_date">Kein Datum</string>
+    <string name="edit_note">Notiz</string>
+    <string name="edit_groups">Gruppen</string>
+    <string name="edit_no_groups">Keine</string>
+    <string name="edit_new_group">Eine neue Gruppe</string>
+    <string name="deleted_done">%1$s wurde gelöscht.</string>
+    <string name="deleted_undo">Rückgängig</string>
+    <string name="edit_delete">Diese Karte löschen</string>
+    <string name="edit_delete_armed">Diese Karte löschen — erneut tippen</string>
+    <string name="edit_needs_name">Eine Karte braucht einen Namen.</string>
+    <string name="edit_needs_number">Eine Karte braucht eine Nummer.</string>
+    <string name="edit_dates_backwards">Der letzte Tag liegt vor dem ersten.</string>
+    <!-- %1$s is a kind of barcode -->
+    <string name="edit_cannot_draw">Diese Nummer kann nicht als %1$s dargestellt werden. Prüfe die Nummer oder wähle eine andere Art.</string>
+    <string name="edit_not_saved">Die Karte konnte nicht gespeichert werden.</string>
+    <!-- A card was shared into the app while another was being edited and not yet saved -->
+    <string name="edit_leave_title">Die Karte, die du bearbeitest, verlassen?</string>
+    <string name="edit_leave_text">Eine Karte wurde hereingegeben. Wenn du die Karte verlässt, die du gerade bearbeitest, gehen die nicht gespeicherten Änderungen verloren.</string>
+    <string name="edit_leave_keep">Weiter bearbeiten</string>
+    <string name="edit_leave_go">Verlassen</string>
+
+    <string name="format_none">Kein Barcode</string>
+    <string name="format_note_boarding">Bordkarten und Bahntickets</string>
+    <string name="format_note_qr">Veranstaltungstickets und die meisten Codes auf Papier</string>
+    <string name="format_note_shops">Die meisten Kundenkarten</string>
+
+    <!-- ============================================================ -->
+    <!-- Settings -->
+
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_order">Reihenfolge</string>
+    <string name="order_name">Nach Name</string>
+    <string name="order_last_used">Zuletzt benutzt zuerst</string>
+    <string name="order_last_added">Zuletzt hinzugefügt zuerst</string>
+    <string name="order_expiry">Bald ablaufende zuerst</string>
+    <string name="order_valid_from">Bald beginnende zuerst</string>
+    <string name="settings_groups">Gruppen</string>
+    <plurals name="settings_groups_value">
+        <item quantity="one">%1$d Gruppe</item>
+        <item quantity="other">%1$d Gruppen</item>
+    </plurals>
+    <string name="groups_none">Noch keine Gruppen. Drücke +, um eine hinzuzufügen, oder lege eine Karte in ihrer Bearbeitung in eine neue Gruppe.</string>
+    <string name="groups_new">Name der Gruppe</string>
+    <string name="groups_name">Name</string>
+    <string name="groups_delete">Diese Gruppe löschen</string>
+    <string name="groups_delete_armed">Diese Gruppe löschen — ihre Karten bleiben; erneut tippen</string>
+    <string name="groups_not_renamed">Es gibt bereits eine Gruppe mit diesem Namen.</string>
+    <string name="settings_lock_screen">Heutige Tickets auf dem Sperrbildschirm</string>
+    <string name="settings_block_screenshots">Screenshots blockieren</string>
+    <string name="settings_block_screenshots_note">Hält deine Karten aus Screenshots und der Liste der zuletzt verwendeten Apps heraus.</string>
+    <string name="settings_bring_in">Karten importieren</string>
+    <string name="settings_bring_in_value">Aus einem Catima-, FidMe- oder Voucher-Vault-Export</string>
+    <string name="settings_send_out">Alle Karten in eine Datei speichern</string>
+    <string name="settings_send_out_value">Eine Catima-Datei, mit einem Passwort gesperrt, wenn du eines angibst</string>
+    <string name="export_password">Ein Passwort sperrt die Datei; Catima öffnet sie mit demselben. Lass es leer für eine einfache Datei, die jeder lesen kann.</string>
+    <string name="export_password_note">Ein vergessenes Passwort lässt sich nicht wiederherstellen.</string>
+    <string name="export_password_label">Passwort (optional)</string>
+    <string name="export_password_repeat">Passwort erneut</string>
+    <string name="export_password_show">Passwort anzeigen</string>
+    <string name="export_password_mismatch">Die beiden Passwörter unterscheiden sich.</string>
+
+    <string name="transfer_reading">Datei wird gelesen…</string>
+    <plurals name="transfer_brought">
+        <item quantity="one">%1$d Karte importiert.</item>
+        <item quantity="other">%1$d Karten importiert.</item>
+    </plurals>
+    <string name="transfer_nothing_new">Aus dieser Datei kamen keine Karten. Entweder enthält sie keine, oder jede darin ist hier bereits vorhanden.</string>
+    <string name="transfer_not_cards">Das ist kein Kartenexport von Catima, FidMe oder Voucher Vault.</string>
+    <string name="transfer_password">Diese Datei ist gesperrt. Ihr Passwort:</string>
+    <string name="transfer_wrong_password">Dieses Passwort öffnet sie nicht.</string>
+    <string name="transfer_open">Öffnen</string>
+    <string name="transfer_saved">Jede Karte ist gespeichert.</string>
+    <string name="transfer_not_saved">Die Karten konnten dort nicht gespeichert werden.</string>
+
+    <!-- Above today's tickets on the lock screen -->
+    <string name="glance_heading">Heutige Tickets</string>
+
+    <!-- ============================================================ -->
+    <!-- About -->
+
+    <string name="about_title">Wallet %1$s</string>
+    <string name="about_what">Kunden- und Bibliothekskarten, Tickets und Bordkarten, auf diesem Telefon aufbewahrt und als Barcodes dargestellt, die ein Scanner vom Bildschirm ablesen kann. Scanne eine ein oder lies sie aus einem Bild, einer PDF oder einer Passdatei.</string>
+    <string name="about_privacy_title">Datenschutz</string>
+    <string name="about_privacy">Alles, was du in diese App eingibst, bleibt auf diesem Telefon. Sie hat keinen Internetzugang, daher wird nichts gesendet oder über dich gesammelt, und die App ist nicht in Telefon-Backups enthalten. Eine Karte verlässt das Telefon nur, wenn du sie teilst, sie zu Datebook hinzufügst oder eine von dir gewählte Datei speicherst; eine gespeicherte Datei kann mit einem Passwort gesperrt werden. Wenn Glance installiert ist und der Sperrbildschirm-Schalter in den Einstellungen an ist, erhält Glance die Namen der heutigen Tickets, um sie auf dem Sperrbildschirm anzuzeigen. Die Kamera wird nur beim Scannen verwendet, und es wird kein Bild aufbewahrt. Keine Werbung, keine Analyse, kein Tracking. „Die Lamas füttern“ in Über öffnet eine Spenden-Seite (square.link) in deinem Browser, nur wenn du darauf drückst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_title">Bedingungen</string>
+    <string name="about_terms">Freie Software unter der GNU General Public License, nur Version 3. Sie kommt ohne Gewährleistung, soweit das Gesetz sie zulässt: Nutze sie auf eigenes Risiko und bewahre die ursprünglichen Barcodes deiner Karten auf, wo ein verpasster Scan wichtig wäre. Eine Spende über „Die Lamas füttern“ ist freiwillig und schaltet nichts frei: Die App ist mit oder ohne Spende gleich.</string>
+    <string name="about_catima">Basiert auf Catima, GPL v3 oder später</string>
+    <string name="about_feed_the_llamas">Die Lamas füttern</string>
+    <string name="about_close">Schließen</string>
+
+    <!-- ============================================================ -->
+    <!-- Catima's own words, used by the readers kept from it -->
+
+    <string name="noBarcode">Kein Barcode</string>
+    <string name="errorReadingFile">Die Datei konnte nicht gelesen werden</string>
+    <string name="unsupportedFile">Diese Datei wird nicht unterstützt</string>
+    <string name="pageWithNumber">Seite <xliff:g>%d</xliff:g></string>
+    <string name="cardWithNumber">Karte <xliff:g>%d</xliff:g></string>
+    <string name="cardWithNumberAndLocale">Karte <xliff:g>%1$d</xliff:g> (<xliff:g>%2$s</xliff:g>)</string>
+    <plurals name="balancePoints">
+        <item quantity="one"><xliff:g>%s</xliff:g> Punkt</item>
+        <item quantity="other"><xliff:g>%s</xliff:g> Punkte</item>
+    </plurals>
+    <string name="intent_import_card_from_url_share_text">Ich möchte eine Karte mit dir teilen</string>
+    <string name="intent_import_card_from_url_share_multiple_text">Ich möchte einige Karten mit dir teilen</string>
+    <string name="transfer_unreadable">Diese Datei konnte nicht gelesen werden. Prüfe, ob sie noch da ist und ob diese App sie öffnen darf.</string>
+    <string name="open_app_settings">App-Einstellungen öffnen</string>
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s benötigt hier keinen Lizenztext.</string>
+    <string name="licences_licence">Wallet ist freie Software: GPL-3.0-only, Copyright wander wildwood. Catimas Dateien behalten die Lizenz, unter der sie standen, GPL-3.0-or-later. Was darunter gebaut ist, behält seine eigenen Lizenzen, unten aufgeführt.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="about_no_browser_address">Es ist kein Browser installiert. Die Adresse lautet %1$s.</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
+    <string name="licences_full_apache">Apache-Lizenz 2.0 (vollständiger Text)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (vollständiger Text)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_no_mail_app">Es ist keine E-Mail-App installiert. Die Adresse lautet %1$s.</string>
+    <!-- shared-about: what a screen reader says for an About drawer, the heading passed in -->
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_intro_head">Was sie tut</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood hergestellt, einer unabhängigen Entwicklerin bzw. einem Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood die Verantwortliche für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, es sei denn, du sendest es selbst irgendwohin, und bei der Entwicklerin kommt nichts an.</string>
+    <string name="privacy_contact_title">So erreichst du uns</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, zu deinen Daten oder allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Datenschutzbehörde beschweren. Da die App das Gespeicherte nur auf deinem Telefon hält, kannst du das meiste selbst tun: eine Karte in der App bearbeiten oder löschen, mit „Alle Karten in eine Datei speichern“ eine Kopie machen, die App-Daten in Androids Einstellungen löschen oder die App deinstallieren.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App übermittelt der Entwicklerin keine personenbezogenen Daten, daher braucht die Entwicklerin dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in Androids Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher der Autorin, auf dem Telefon ist, folgt die App dessen Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+    <string name="selection_more">Mehr</string>
+</resources>
