@@ -103,6 +103,10 @@
     <string name="edit_use_format">Use %1$s</string>
     <string name="edit_use_format_note">The number has the length and check digit of one</string>
     <string name="edit_not_saved_back_again">Your changes are not saved. Back again leaves without them; Save keeps them.</string>
+    <!-- The row that opens a card's other details, and the title of that page -->
+    <string name="edit_details">Dates, groups, note</string>
+    <!-- Under that row. %1$s is what the barcode holds, where it is not the number -->
+    <string name="edit_details_value">Barcode holds %1$s</string>
     <string name="edit_valid_from">Valid from</string>
     <string name="edit_valid_until">Valid until</string>
     <string name="edit_no_date">No date</string>
@@ -119,8 +123,11 @@
     <string name="edit_needs_name">A card needs a name.</string>
     <string name="edit_needs_number">A card needs a number.</string>
     <string name="edit_dates_backwards">The last day comes before the first.</string>
+    <string name="edit_dates_backwards_behind">The last day comes before the first. Change it in Dates, groups, note.</string>
     <!-- %1$s is a kind of barcode -->
     <string name="edit_cannot_draw">This number cannot be drawn as %1$s. Check the number, or choose another kind.</string>
+    <!-- %1$s is a kind of barcode -->
+    <string name="edit_cannot_draw_value">What the barcode holds cannot be drawn as %1$s. Check it in Dates, groups, note, or choose another kind.</string>
     <string name="edit_not_saved">The card could not be saved.</string>
     <!-- A card was shared into the app while another was being edited and not yet saved -->
     <string name="edit_leave_title">Leave the card you are editing?</string>

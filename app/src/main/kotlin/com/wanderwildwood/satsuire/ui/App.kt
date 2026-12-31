@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -125,6 +126,8 @@ fun WalletApp(handed: Intent?, onHandled: () -> Unit, asked: Int? = null, onAske
     fun push(s: String) { stack.add(s) }
     fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
 
+    // Counts the editors, so one opened in another's place starts afresh and not on its state.
+    var editor by rememberSaveable { mutableStateOf(0) }
     // A card handed in while another is being edited, held until the person says whether to
     // leave the one in the editor; nothing replaces an unsaved draft without asking.
     var waiting by remember { mutableStateOf<ParseResult?>(null) }
@@ -145,6 +148,7 @@ fun WalletApp(handed: Intent?, onHandled: () -> Unit, asked: Int? = null, onAske
         // One editor at a time: a card handed in while another was being edited, once the person
         // has chosen to leave that one, takes its place.
         if (stack.last() == EDIT) pop()
+        editor++
         push(EDIT)
     }
 
@@ -360,59 +364,61 @@ fun WalletApp(handed: Intent?, onHandled: () -> Unit, asked: Int? = null, onAske
                 // Nothing being edited (the screen outlived what it was editing): step back.
                 LaunchedEffect(Unit) { pop() }
             } else {
-                EditScreen(
-                    draft = d,
-                    onChange = { draft = it },
-                    onSave = save@{
-                        // A second press while the first is saving would add a new card twice.
-                        if (saving) return@save
-                        saving = true
-                        scope.launch {
-                            val id = try {
-                                withContext(Dispatchers.IO) {
-                                    runCatching { Wallet.save(context, d, base) }
-                                        .onFailure { Log.w(TAG, "Saving a card failed", it) }
-                                        .getOrNull()
+                key(editor) {
+                    EditScreen(
+                        draft = d,
+                        onChange = { draft = it },
+                        onSave = save@{
+                            // A second press while the first is saving would add a new card twice.
+                            if (saving) return@save
+                            saving = true
+                            scope.launch {
+                                val id = try {
+                                    withContext(Dispatchers.IO) {
+                                        runCatching { Wallet.save(context, d, base) }
+                                            .onFailure { Log.w(TAG, "Saving a card failed", it) }
+                                            .getOrNull()
+                                    }
+                                } finally {
+                                    saving = false
                                 }
-                            } finally {
-                                saving = false
+                                if (id == null) {
+                                    message = context.getString(R.string.edit_not_saved)
+                                    return@launch
+                                }
+                                draft = null
+                                base = null
+                                changed()
+                                pop()
+                                // A new card opens, so it can be checked at once; a changed one is
+                                // already the screen underneath.
+                                if (d.isNew) push(card(id))
                             }
-                            if (id == null) {
-                                message = context.getString(R.string.edit_not_saved)
-                                return@launch
-                            }
+                        },
+                        onDiscard = {
                             draft = null
                             base = null
-                            changed()
                             pop()
-                            // A new card opens, so it can be checked at once; a changed one is
-                            // already the screen underneath.
-                            if (d.isNew) push(card(id))
-                        }
-                    },
-                    onDiscard = {
-                        draft = null
-                        base = null
-                        pop()
-                    },
-                    onDelete = if (d.isNew) null else ({
-                        scope.launch {
-                            removed = withContext(Dispatchers.IO) { Wallet.remove(context, d.id) }
-                            draft = null
-                            changed()
-                            // Out of the editor and off the deleted card's own screen.
-                            pop()
-                            if (stack.last() == card(d.id)) pop()
-                        }
-                    }),
-                    allGroups = groups.map { it.first },
-                    onNewGroup = { name ->
-                        scope.launch {
-                            withContext(Dispatchers.IO) { Wallet.addGroup(context, name) }
-                            refresh++
-                        }
-                    },
-                )
+                        },
+                        onDelete = if (d.isNew) null else ({
+                            scope.launch {
+                                removed = withContext(Dispatchers.IO) { Wallet.remove(context, d.id) }
+                                draft = null
+                                changed()
+                                // Out of the editor and off the deleted card's own screen.
+                                pop()
+                                if (stack.last() == card(d.id)) pop()
+                            }
+                        }),
+                        allGroups = groups.map { it.first },
+                        onNewGroup = { name ->
+                            scope.launch {
+                                withContext(Dispatchers.IO) { Wallet.addGroup(context, name) }
+                                refresh++
+                            }
+                        },
+                    )
+                }
             }
         }
         top == SCAN -> ScanScreen(

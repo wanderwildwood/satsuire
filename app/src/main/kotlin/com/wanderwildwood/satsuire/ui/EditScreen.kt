@@ -2,6 +2,7 @@ package com.wanderwildwood.satsuire.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,8 +54,8 @@ import protect.card_locker.CatimaBarcode
 private enum class Picking { FORMAT, FROM, UNTIL, GROUPS }
 
 /**
- * A card's details, typed or corrected: its name, its number, the kind of barcode, the days it
- * is good for, and a note. Saving refuses a number the chosen barcode cannot carry and says
+ * A card's details, typed or corrected. In front: its name, its number and the kind of barcode.
+ * Behind one row, on a page of their own: the days it is good for, its groups and a note. Saving refuses a number the chosen barcode cannot carry and says
  * why, rather than keeping a card whose barcode will not draw.
  *
  * Leaving with changes unsaved (Back, or the close button) asks first, in place: the first
@@ -71,11 +72,16 @@ fun EditScreen(
     onNewGroup: (String) -> Unit,
 ) {
     var picking by rememberSaveable { mutableStateOf<Picking?>(null) }
+    // Whether the page behind the "Dates, groups, note" row is up.
+    var behind by rememberSaveable { mutableStateOf(false) }
     var problem by rememberSaveable { mutableStateOf<String?>(null) }
     val cannotDraw = stringResource(R.string.edit_cannot_draw)
+    val cannotDrawValue = stringResource(R.string.edit_cannot_draw_value)
     val needsName = stringResource(R.string.edit_needs_name)
     val needsNumber = stringResource(R.string.edit_needs_number)
-    val backwards = stringResource(R.string.edit_dates_backwards)
+    val backwardsBehind = stringResource(R.string.edit_dates_backwards_behind)
+    val backwards = draft.validFrom != null && draft.expiry != null &&
+        Validity.day(draft.expiry).isBefore(Validity.day(draft.validFrom))
     // What the screen opened with, so leaving can tell whether anything was changed.
     val start by rememberSaveable(stateSaver = Draft.saver) { mutableStateOf<Draft?>(draft) }
     var leaving by rememberArmedFlag(disarmOnBack = false)
@@ -85,7 +91,7 @@ fun EditScreen(
     fun leave() {
         if (draft == start || leaving) onDiscard() else leaving = true
     }
-    BackHandler { leave() }
+    BackHandler { if (behind) behind = false else leave() }
     // Asked at the top of the form, so it is in view wherever the form was paged to.
     LaunchedEffect(leaving) { if (leaving) listState.scrollToItem(0) }
 
@@ -100,11 +106,11 @@ fun EditScreen(
         problem = when {
             draft.name.isBlank() -> needsName
             draft.number.isEmpty() -> needsNumber
-            draft.validFrom != null && draft.expiry != null &&
-                Validity.day(draft.expiry).isBefore(Validity.day(draft.validFrom)) -> backwards
+            backwards -> backwardsBehind
             format != null && runCatching {
                 Modules.encode(draft.barcodeValue?.takeIf { it.isNotEmpty() } ?: draft.number, format)
-            }.isFailure -> cannotDraw.format(CatimaBarcode.fromBarcode(format).prettyName())
+            }.isFailure -> (if (draft.barcodeValue.isNullOrEmpty()) cannotDraw else cannotDrawValue)
+                .format(CatimaBarcode.fromBarcode(format).prettyName())
             else -> null
         }
         if (problem == null) onSave()
@@ -113,16 +119,77 @@ fun EditScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
-            Bar(
-                title = stringResource(if (draft.isNew) R.string.edit_new else R.string.edit_title),
-                back = Icons.Close,
-                onBack = ::leave,
-            ) {
-                BarText(stringResource(R.string.save)) { save() }
+            if (behind) {
+                Bar(title = stringResource(R.string.edit_details), onBack = { behind = false })
+            } else {
+                Bar(
+                    title = stringResource(if (draft.isNew) R.string.edit_new else R.string.edit_title),
+                    back = Icons.Close,
+                    onBack = ::leave,
+                ) {
+                    BarText(stringResource(R.string.save)) { save() }
+                }
             }
         },
     ) { padding ->
-        PagedColumn(Modifier.padding(padding).fillMaxSize(), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 12.dp), showCutRow = true) {
+        val page = Modifier.padding(padding).fillMaxSize()
+        val margins = PaddingValues(start = 20.dp, end = 12.dp)
+        if (behind) PagedColumn(page, contentPadding = margins, showCutRow = true) {
+            if (!draft.barcodeValue.isNullOrEmpty()) {
+                // Catima lets a card's barcode carry something other than the number shown;
+                // a card that came with one keeps it, and it can be read and corrected here.
+                item(key = "value") {
+                    TextFieldMMD(
+                        value = draft.barcodeValue,
+                        onValueChange = { onChange(draft.copy(barcodeValue = it)) },
+                        label = { TextMMD(text = stringResource(R.string.edit_barcode_value)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).textActions(),
+                    )
+                }
+            }
+            item(key = "from") {
+                SettingRow(
+                    title = stringResource(R.string.edit_valid_from),
+                    value = draft.validFrom?.let { dayText(Validity.day(it)) } ?: stringResource(R.string.edit_no_date),
+                    onClick = { pick(Picking.FROM) },
+                )
+            }
+            item(key = "until") {
+                SettingRow(
+                    title = stringResource(R.string.edit_valid_until),
+                    value = draft.expiry?.let { dayText(Validity.day(it)) } ?: stringResource(R.string.edit_no_date),
+                    onClick = { pick(Picking.UNTIL) },
+                )
+            }
+            if (backwards) {
+                item(key = "backwards") {
+                    TextMMD(
+                        text = stringResource(R.string.edit_dates_backwards),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            item(key = "groups") {
+                val chosen = draft.groups.orEmpty()
+                SettingRow(
+                    title = stringResource(R.string.edit_groups),
+                    value = if (chosen.isEmpty()) stringResource(R.string.edit_no_groups) else chosen.joinToString(", "),
+                    onClick = { pick(Picking.GROUPS) },
+                )
+            }
+            item(key = "note") {
+                TextFieldMMD(
+                    value = draft.note,
+                    onValueChange = { onChange(draft.copy(note = it)) },
+                    label = { TextMMD(text = stringResource(R.string.edit_note)) },
+                    minLines = 2,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp).textActions(),
+                )
+            }
+        } else PagedColumn(page, state = listState, contentPadding = margins, showCutRow = true) {
             if (leaving) {
                 item(key = "leaving") {
                     TextMMD(
@@ -157,25 +224,14 @@ fun EditScreen(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp).textActions(),
                 )
             }
-            if (!draft.barcodeValue.isNullOrEmpty()) {
-                // Catima lets a card's barcode carry something other than the number shown;
-                // a card that came with one keeps it, and it can be read and corrected here.
-                item(key = "value") {
-                    TextFieldMMD(
-                        value = draft.barcodeValue,
-                        onValueChange = { onChange(draft.copy(barcodeValue = it)) },
-                        label = { TextMMD(text = stringResource(R.string.edit_barcode_value)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).textActions(),
-                    )
-                }
-            }
             item(key = "format") {
-                SettingRow(
+                OpenRow(
                     title = stringResource(R.string.edit_format),
                     value = draft.format?.let { CatimaBarcode.fromName(it).prettyName() } ?: stringResource(R.string.format_none),
+                    small = true,
                     onClick = { pick(Picking.FORMAT) },
                 )
+                DottedRule(start = 0.dp)
             }
             // A number typed with no barcode chosen that has the length and check digit of a
             // shop barcode: offered, not set, since a card number can pass the check by chance.
@@ -191,41 +247,21 @@ fun EditScreen(
                     }
                 }
             }
-            item(key = "from") {
-                SettingRow(
-                    title = stringResource(R.string.edit_valid_from),
-                    value = draft.validFrom?.let { dayText(Validity.day(it)) } ?: stringResource(R.string.edit_no_date),
-                    onClick = { pick(Picking.FROM) },
-                )
-            }
-            item(key = "until") {
-                SettingRow(
-                    title = stringResource(R.string.edit_valid_until),
-                    value = draft.expiry?.let { dayText(Validity.day(it)) } ?: stringResource(R.string.edit_no_date),
-                    onClick = { pick(Picking.UNTIL) },
-                )
-            }
-            item(key = "groups") {
-                val chosen = draft.groups.orEmpty()
-                SettingRow(
-                    title = stringResource(R.string.edit_groups),
-                    value = if (chosen.isEmpty()) stringResource(R.string.edit_no_groups) else chosen.joinToString(", "),
-                    onClick = { pick(Picking.GROUPS) },
-                )
-            }
-            item(key = "note") {
-                TextFieldMMD(
-                    value = draft.note,
-                    onValueChange = { onChange(draft.copy(note = it)) },
-                    label = { TextMMD(text = stringResource(R.string.edit_note)) },
-                    minLines = 2,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp).textActions(),
-                )
+            item(key = "preview") { BarcodePreview(draft) }
+            item(key = "details") {
+                DottedRule(start = 0.dp)
+                OpenRow(
+                    title = stringResource(R.string.edit_details),
+                    value = detailsSummary(draft),
+                ) {
+                    focus.clearFocus()
+                    leaving = false
+                    behind = true
+                }
+                DottedRule(start = 0.dp)
             }
             if (onDelete != null) {
                 item(key = "delete") {
-                    Spacer(Modifier.height(12.dp))
                     ArmedRow(stringResource(R.string.edit_delete), stringResource(R.string.edit_delete_armed), onDelete)
                 }
             }
